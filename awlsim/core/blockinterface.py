@@ -215,14 +215,19 @@ class BlockInterface(object):
 	def __buildField(self, cpu, struct, field, isFirst):
 		if isFirst:
 			# Align to word boundary.
-			structField = struct.addFieldAligned(cpu,
-							field.name,
-							field.dataType, 2, field.initBytes)
+			structField = struct.addFieldAligned(
+				cpu,
+				field.name,
+				field.dataType,
+				2,
+				field.initBytes)
 		else:
 			# Align naturally.
-			structField = struct.addFieldNaturallyAligned(cpu,
-							field.name,
-							field.dataType, field.initBytes)
+			structField = struct.addFieldNaturallyAligned(
+				cpu,
+				field.name,
+				field.dataType,
+				field.initBytes)
 		if self.hasInstanceDB and\
 		   field.fieldType == field.FTYPE_INOUT and\
 		   field.dataType.compound:
